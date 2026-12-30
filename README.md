@@ -23,4 +23,12 @@ npm run dev     # http://localhost:3000
 The Work section is hidden while `work` in `content.ts` is empty.
 Skill logos live in `public/icons/skills`.
 
-`STATIC_EXPORT=1 npm run build` writes a static site to `out/`.
+## Deploy
+
+Cloudflare Pages builds and publishes every push to `main`.
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Next.js (Static HTML Export) |
+| Build command | `npx next build` |
+| Build output directory | `out` |

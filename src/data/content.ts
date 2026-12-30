@@ -9,7 +9,7 @@ export const profile = {
   // used in search results, link previews and /llms.txt
   summary:
     "Student and developer. Projects: DropKaro, for sending files between your phone and any computer, and FocusKaro, a free study timer.",
-  site: "", // TODO: your domain, e.g. "https://example.com"
+  site: "https://deepakdhewa.pages.dev", // used in link previews; change it if you add your own domain
   // Banner slideshow: changes every few seconds. `position` picks which part of the photo shows.
   banners: [
     { src: "/images/banner-cave.jpg", position: "center 48%", alt: "Lantern-lit stone cave" },

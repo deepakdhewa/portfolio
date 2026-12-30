@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
-// STATIC_EXPORT=1 builds a fully static copy in ./out (for static hosting).
-const isExport = process.env.STATIC_EXPORT === "1";
-
+// The build is a fully static site in ./out, which is what Cloudflare Pages serves.
 const nextConfig: NextConfig = {
-  ...(isExport ? { output: "export", trailingSlash: false } : {}),
+  output: "export",
 };
 
 export default nextConfig;
