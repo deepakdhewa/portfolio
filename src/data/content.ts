@@ -7,7 +7,7 @@ export const profile = {
   photo: "/images/profile.jpg",
   // used in search results, link previews and /llms.txt
   summary:
-    "Student and developer. Projects: DropKaro, for sending files between your phone and any computer, and FocusKaro, a free study timer.",
+    "Student and developer. Built DropKaro, for sending files between your phone and any computer.",
   site: "https://deepakdhewa.pages.dev", // used in link previews; change it if you add your own domain
   // Banner slideshow: changes every few seconds. `position` picks which part of the photo shows.
   banners: [
@@ -77,7 +77,9 @@ export const contributions = {
 export type Project = {
   name: string;
   description: string[];
-  /** "Live" or "In progress" */
+  /** Small logo in front of the name */
+  logo?: string;
+  /** Optional label after the name, e.g. "In progress" */
   status?: string;
   /** Light pill button, e.g. "Download for Mac" or "Open app" */
   primary?: { label: string; href: string; icon?: "apple" | "github" };
@@ -89,15 +91,13 @@ export type Project = {
   video?: string;
 };
 
-const status = {
-  dropKaro: "Live · Beta",
-  focusKaro: "Live",
-};
+// FocusKaro is hidden for now; true brings it back on the home page and the projects page
+const SHOW_FOCUSKARO: boolean = false;
 
 const dropKaro: Project = {
   name: "DropKaro",
   description: ["Send files between your phone", "and any computer. No login."],
-  status: status.dropKaro,
+  logo: "/icons/projects/dropkaro.svg",
   image: "/images/projects/dropkaro.jpg",
   primary: { label: "Open DropKaro", href: "https://dropkaro.pages.dev" },
   site: { label: "How it works", href: "https://dropkaro.pages.dev/help/how-it-works" },
@@ -106,7 +106,6 @@ const dropKaro: Project = {
 const focusKaro: Project = {
   name: "FocusKaro",
   description: ["A free study timer for students", "who put things off."],
-  status: status.focusKaro,
   image: "/images/projects/focuskaro.jpg",
   primary: { label: "Open FocusKaro", href: "https://focuskaro.pages.dev" },
   site: { label: "How it works", href: "https://focuskaro.pages.dev/#how" },
@@ -114,7 +113,7 @@ const focusKaro: Project = {
 
 export const projects = {
   /** Wide cards, screenshot or video on the right */
-  featured: [dropKaro, focusKaro],
+  featured: SHOW_FOCUSKARO ? [dropKaro, focusKaro] : [dropKaro],
   /** Smaller cards, two per row, below the wide ones */
   pair: [] as Project[],
 };
@@ -131,11 +130,10 @@ export type Repo = {
   /** What the chest window shows */
   overview?: { tagline: string; about: string[]; highlights: string[]; stack: string[] };
 };
-export const allProjects: Repo[] = [
+const repos: Repo[] = [
   {
     name: "DropKaro",
     description: "Send files between your phone and any computer, with no login. Built on Cloudflare.",
-    status: status.dropKaro,
     site: "https://dropkaro.pages.dev",
     image: "/images/projects/dropkaro.jpg",
     overview: {
@@ -156,7 +154,6 @@ export const allProjects: Repo[] = [
   {
     name: "FocusKaro",
     description: "A free study timer for students who put things off, with streaks, active recall and spaced repetition.",
-    status: status.focusKaro,
     site: "https://focuskaro.pages.dev",
     image: "/images/projects/focuskaro.jpg",
     overview: {
@@ -175,6 +172,7 @@ export const allProjects: Repo[] = [
     },
   },
 ];
+export const allProjects = repos.filter((p) => SHOW_FOCUSKARO || p.name !== "FocusKaro");
 
 export const contact = {
   email: "deepakdhewa26@gmail.com",

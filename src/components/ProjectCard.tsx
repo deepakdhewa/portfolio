@@ -24,6 +24,7 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
           </a>
         )}
         <h3 className={styles.name}>
+          {project.logo && <img className={styles.logo} src={project.logo} alt="" width={40} height={40} />}
           {project.name}
           {status && <span className={styles.status}>{status}</span>}
         </h3>

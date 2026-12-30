@@ -116,7 +116,20 @@
   color: var(--text);
 }
 
-/* "Live" / "In progress", same look as the "Now" tag in Work */
+/* The project's logo on a white tile, so it reads in both themes */
+.logo {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 12px;
+  padding: 0.16em;
+  border-radius: 0.28em;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--border);
+  vertical-align: -0.24em;
+}
+
+/* Optional label, same look as the "Now" tag in Work */
 .status {
   margin-left: 12px;
   font-size: 12px;
