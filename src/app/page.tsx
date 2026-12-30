@@ -39,7 +39,7 @@ export default function Home() {
               All projects <span aria-hidden>→</span>
             </a>
           </section>
-          <img className={styles.steps} src="/images/steps.jpg" alt="Small steps everyday" width={735} height={212} />
+          <img className={styles.steps} src="/images/growing-up.jpg" alt="Growing up means realizing that not everything stays, and that’s okay." width={1080} height={360} />
         </div>
       </main>
       <Footer />
