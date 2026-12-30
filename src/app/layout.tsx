@@ -35,10 +35,10 @@ export const metadata: Metadata = {
   // profile photo; the ?v= makes browsers drop any favicon they cached before
   icons: {
     icon: [
-      { url: "/icon.png?v=1", type: "image/png", sizes: "192x192" },
-      { url: "/favicon.ico?v=1", sizes: "any" },
+      { url: "/icon.png?v=2", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
     ],
-    apple: "/apple-touch-icon.png?v=1",
+    apple: "/apple-touch-icon.png?v=2",
   },
 };
 
