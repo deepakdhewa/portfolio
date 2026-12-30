@@ -1,0 +1,55 @@
+/* full-screen layer in front of the page, like the in-game overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  perspective: 1200px;
+}
+
+/* Laid out at its closest size, an exact 2× of the 189 px picture, and only ever
+   scaled down from there (to 1/10 when far away), so its pixels never blur. */
+.item {
+  position: relative;
+  width: 378px;
+  height: 382px;
+  opacity: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 520px), (max-height: 520px) {
+  .item {
+    width: 189px; /* 1× on small screens */
+    height: 191px;
+  }
+}
+
+/* the page behind goes blurry while the totem pops, then clears */
+.blur {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transition: backdrop-filter 0.35s ease, -webkit-backdrop-filter 0.35s ease, background 0.35s ease;
+}
+
+.blur[data-on] {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}

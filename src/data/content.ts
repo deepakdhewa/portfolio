@@ -1,0 +1,188 @@
+// All editable portfolio content lives here.
+export const isDev = process.env.NODE_ENV === "development";
+
+export const profile = {
+  name: "Deepak Dhewa",
+  location: "Bhiwani, Haryana",
+  intro: "i like equities ;)", // \n starts a new line
+  photo: "/images/profile.jpg",
+  // used in search results, link previews and /llms.txt
+  summary:
+    "Student and developer. Projects: DropKaro, for sending files between your phone and any computer, and FocusKaro, a free study timer.",
+  site: "", // TODO: your domain, e.g. "https://example.com"
+  // Banner slideshow: changes every few seconds. `position` picks which part of the photo shows.
+  banners: [
+    { src: "/images/banner-cave.jpg", position: "center 48%", alt: "Lantern-lit stone cave" },
+    { src: "/images/banner-house.jpg", position: "center 55%", alt: "Cozy pixel cottage with a sunny window" },
+    { src: "/images/banner-meadow.jpg", position: "center 62%", alt: "Cherry-blossom meadow" },
+  ],
+};
+
+export const github = {
+  username: "deepakdhewa",
+  url: "https://github.com/deepakdhewa",
+};
+
+// Visitor stats (GoatCounter). Empty = no analytics script on the page.
+export const analytics = {
+  goatcounter: "", // TODO: "https://YOUR-CODE.goatcounter.com/count"
+};
+
+// The music disc: a Spotify track id (the part after /track/ in a share link)
+export const music = {
+  spotifyTrack: "72P5fXOZl6qWnq4HY5UuQS", // TODO: pick your own song
+};
+
+// Icons under the intro.
+export const socials = [
+  { name: "X", icon: "/icons/x.svg", href: "https://x.com/DeepakDhewa26" },
+  { name: "LinkedIn", icon: "/icons/linkedin.svg", href: "https://www.linkedin.com/in/deepakdhewa/" },
+  { name: "GitHub", icon: "/icons/github.svg", href: github.url },
+  // Ready to use: { name: "Instagram", icon: "/icons/instagram.svg", href: "…" }
+  // Ready to use: { name: "Resume", icon: "/icons/resume.svg", href: "/resume.pdf" } with the PDF at public/resume.pdf
+];
+
+// The "Work" section — your experience. `mark` is the letter tile shown instead of a logo.
+export type Job = { org: string; role: string; period?: string; href?: string; logo?: string; mark: string; tint: string };
+// Empty for now, which hides the section. Add entries like this to bring it back:
+// { org: "Company", role: "Role", period: "Now", href: "https://…", mark: "C", tint: "#2f6fed" },
+export const work: Job[] = [];
+
+// The "Skills" section. `dark` marks black logos, which are flipped to light in the dark theme.
+export type Skill = { name: string; icon: string; dark?: boolean };
+export const skills: Skill[] = [
+  { name: "TypeScript", icon: "/icons/skills/typescript.svg" },
+  { name: "JavaScript", icon: "/icons/skills/javascript.svg" },
+  { name: "Python", icon: "/icons/skills/python.svg" },
+  { name: "Java", icon: "/icons/skills/java.svg" },
+  { name: "Node.js", icon: "/icons/skills/nodejs.svg" },
+  { name: "React", icon: "/icons/skills/react.svg" },
+  { name: "Next.js", icon: "/icons/skills/nextjs.svg", dark: true },
+  { name: "Tailwind CSS", icon: "/icons/skills/tailwindcss.svg" },
+  { name: "Express", icon: "/icons/skills/express.svg", dark: true },
+  { name: "Cloudflare", icon: "/icons/skills/cloudflare.svg" },
+  { name: "Git", icon: "/icons/skills/git.svg" },
+  { name: "GitHub", icon: "/icons/skills/github.svg", dark: true },
+  { name: "MongoDB", icon: "/icons/skills/mongodb.svg" },
+  { name: "MySQL", icon: "/icons/skills/mysql.svg", dark: true },
+  { name: "Figma", icon: "/icons/skills/figma.svg" },
+  { name: "AWS", icon: "/icons/skills/aws.svg", dark: true },
+];
+
+export const contributions = {
+  // the calendar itself is fetched live from GitHub (see Contributions.tsx)
+  period: "in the last year",
+  githubHref: github.url,
+};
+
+export type Project = {
+  name: string;
+  description: string[];
+  /** "Live" or "In progress" */
+  status?: string;
+  /** Light pill button, e.g. "Download for Mac" or "Open app" */
+  primary?: { label: string; href: string; icon?: "apple" | "github" };
+  /** Plain link next to it, e.g. the website or repo */
+  site?: { label: string; href: string };
+  /** Screenshot: top of the card, or the right half of the featured card when there is no video */
+  image?: string;
+  /** Launch video shown on the right of the featured card: YouTube or X link, or "/videos/dropkaro.mp4" */
+  video?: string;
+};
+
+const status = {
+  dropKaro: "Live · Beta",
+  focusKaro: "Live",
+};
+
+const dropKaro: Project = {
+  name: "DropKaro",
+  description: ["Send files between your phone", "and any computer. No login."],
+  status: status.dropKaro,
+  image: "/images/projects/dropkaro.jpg",
+  primary: { label: "Open DropKaro", href: "https://dropkaro.pages.dev" },
+  site: { label: "How it works", href: "https://dropkaro.pages.dev/help/how-it-works" },
+};
+
+const focusKaro: Project = {
+  name: "FocusKaro",
+  description: ["A free study timer for students", "who put things off."],
+  status: status.focusKaro,
+  image: "/images/projects/focuskaro.jpg",
+  primary: { label: "Open FocusKaro", href: "https://focuskaro.pages.dev" },
+  site: { label: "How it works", href: "https://focuskaro.pages.dev/#how" },
+};
+
+export const projects = {
+  /** Wide cards, screenshot or video on the right */
+  featured: [dropKaro, focusKaro],
+  /** Smaller cards, two per row, below the wide ones */
+  pair: [] as Project[],
+};
+
+// Projects page: one chest each, in this order
+export type Repo = {
+  name: string;
+  description: string;
+  status?: string;
+  repo?: string;
+  site?: string;
+  language?: string;
+  image?: string;
+  /** What the chest window shows */
+  overview?: { tagline: string; about: string[]; highlights: string[]; stack: string[] };
+};
+export const allProjects: Repo[] = [
+  {
+    name: "DropKaro",
+    description: "Send files between your phone and any computer, with no login. Built on Cloudflare.",
+    status: status.dropKaro,
+    site: "https://dropkaro.pages.dev",
+    image: "/images/projects/dropkaro.jpg",
+    overview: {
+      tagline: "Send files to any device, no login needed.",
+      about: [
+        "DropKaro moves files between your phone and any computer without a login, mail or a pendrive. Type any name for your page, open the same name on the other device, and download the file there.",
+      ],
+      highlights: [
+        "Private drop: scan a code, and only that phone and computer see the files",
+        "Files up to 50 MB over the internet, or 2 GB on the same Wi-Fi",
+        "Files on a page are deleted after 48 hours",
+        "Paste code, text or a screenshot, or send a whole folder as a ZIP",
+        "View PDFs, pictures, code and videos before downloading",
+      ],
+      stack: ["Cloudflare"],
+    },
+  },
+  {
+    name: "FocusKaro",
+    description: "A free study timer for students who put things off, with streaks, active recall and spaced repetition.",
+    status: status.focusKaro,
+    site: "https://focuskaro.pages.dev",
+    image: "/images/projects/focuskaro.jpg",
+    overview: {
+      tagline: "Study a little every day.",
+      about: [
+        "FocusKaro is a free study timer for students who put things off. Press Start, study for as little as five minutes, then write what you remember. No account needed.",
+      ],
+      highlights: [
+        "Focus timer from 5 minutes to 3 hours",
+        "Active recall: every session ends on a blank page to write from memory",
+        "Spaced repetition: topics come back after 1, 3, 7 and 21 days, then until the exam",
+        "Five minutes a day keeps the streak going",
+        "Exam countdown, with subjects ready for JEE, NEET and UPSC",
+      ],
+      stack: [],
+    },
+  },
+];
+
+export const contact = {
+  email: "deepakdhewa26@gmail.com",
+  copyright: "© 2026 Deepak Dhewa",
+};
+
+export const routes = {
+  home: "/",
+  projects: "/projects",
+};

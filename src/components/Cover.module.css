@@ -1,0 +1,203 @@
+.cover {
+  position: relative;
+  height: 259px;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+/* Crop matches the Figma image fill */
+
+.switch {
+  position: absolute;
+  top: 22px;
+  left: 23px;
+  width: 163px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--chip-bg);
+  overflow: hidden;
+}
+
+.pill {
+  position: absolute;
+  top: 5px;
+  left: 4px;
+  width: 80px;
+  height: 31px;
+  border-radius: 8px;
+  background: #eee;
+  transition: transform 0.2s ease, width 0.2s ease;
+}
+
+.pillAgent {
+  width: 71px;
+  transform: translateX(84px);
+}
+
+.option {
+  position: absolute;
+  top: 11px;
+  font-size: 16px;
+  line-height: 19px;
+  color: #a1a1aa;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.human {
+  left: 17px;
+}
+
+.agent {
+  left: 101px;
+}
+
+.active {
+  color: #111;
+  font-weight: 500;
+}
+
+.theme {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  width: 49px;
+  height: 50px;
+  border-radius: 4px;
+  background: var(--chip-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+.sound {
+  position: absolute;
+  top: 22px;
+  right: 81px; /* left of the sun */
+  width: 49px;
+  height: 50px;
+  border-radius: 4px;
+  background: var(--chip-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sound:focus-visible {
+  outline: 2px solid #e8e8e8;
+  outline-offset: 2px;
+}
+
+/* Banner slideshow: photos crossfade; clicking one opens the game */
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.2s ease, transform 6s ease-out;
+  cursor: pointer;
+}
+
+.shown {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.dots .dotOn {
+  width: 18px;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.moon,
+:global(:root[data-theme="light"]) .sun {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .moon {
+  display: block;
+}
+
+
+.play {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 13px;
+  background: #160e08;
+  color: #e8e8e8;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.play span {
+  font-size: 11px;
+  color: #f5d142;
+}
+
+.play:hover {
+  background: #2a1a0e;
+}
+
+.play:focus-visible,
+.theme:focus-visible {
+  outline: 2px solid #e8e8e8;
+  outline-offset: 2px;
+}
+
+
+@media (max-width: 600px) {
+  .cover {
+    height: 220px;
+  }
+  .switch {
+    top: 14px;
+    left: 14px;
+  }
+  .theme {
+    top: 14px;
+    right: 14px;
+  }
+  .sound {
+    top: 14px;
+    right: 71px;
+  }
+  .play {
+    right: 14px;
+    bottom: 14px;
+    height: 34px;
+    font-size: 14px;
+  }
+}
+

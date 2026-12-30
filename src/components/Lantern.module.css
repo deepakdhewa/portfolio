@@ -1,0 +1,157 @@
+.lantern {
+  display: block;
+  width: 72px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.dragging {
+  cursor: grabbing;
+}
+
+/* gentle idle swing, pivoting at the top of the chain */
+.swing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: swing 4s ease-in-out infinite;
+}
+
+.dragging .swing {
+  animation-play-state: paused;
+}
+
+.chain {
+  display: block;
+  position: relative;
+  margin-bottom: -8px; /* runs into the lantern's cap */
+  transition: height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); /* springs back */
+}
+
+.dragging .chain {
+  transition: none;
+}
+
+/* ---- the lantern: Minecraft model, one texture pixel = 8 CSS px ----
+   body 6 × 7 × 6 pixels, cap 4 × 2 × 4 on top. Seen from slightly above, turned 45°. */
+.model {
+  --px: 8px;
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 90px;
+  filter: drop-shadow(0 0 12px rgba(255, 176, 66, 0.5)) drop-shadow(0 0 30px rgba(255, 150, 40, 0.22));
+  animation: flicker 3.2s ease-in-out infinite;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 49px;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 90, 0.28), rgba(255, 160, 50, 0.08) 45%, transparent 70%);
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 49px; /* centre of the body */
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg) rotateY(-45deg);
+}
+
+.box {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.body {
+  --w: calc(var(--px) * 6);
+  --h: calc(var(--px) * 7);
+}
+
+.cap {
+  --w: calc(var(--px) * 4);
+  --h: calc(var(--px) * 2);
+  transform: translateY(calc(var(--px) * -4.5)); /* sits on the body */
+}
+
+.face {
+  position: absolute;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+}
+
+.front,
+.back,
+.left,
+.right {
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+}
+.front { transform: translateZ(calc(var(--w) / 2)); }
+.back { transform: rotateY(180deg) translateZ(calc(var(--w) / 2)); }
+.right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+
+.top,
+.bottom {
+  width: var(--w);
+  height: var(--w);
+  margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+}
+.top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+
+/* both visible sides lit the same, so it hangs symmetrical */
+.top {
+  filter: brightness(1.12);
+}
+
+:global(:root[data-theme="light"]) .model {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+  animation: none;
+}
+
+:global(:root[data-theme="light"]) .glow {
+  display: none;
+}
+
+.lantern:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(1.8deg);
+  }
+  50% {
+    transform: rotate(-1.8deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(255, 176, 66, 0.5)) drop-shadow(0 0 30px rgba(255, 150, 40, 0.22));
+  }
+  45% {
+    filter: drop-shadow(0 0 9px rgba(255, 176, 66, 0.4)) drop-shadow(0 0 24px rgba(255, 150, 40, 0.18));
+  }
+  70% {
+    filter: drop-shadow(0 0 14px rgba(255, 176, 66, 0.58)) drop-shadow(0 0 34px rgba(255, 150, 40, 0.26));
+  }
+}

@@ -1,0 +1,150 @@
+.skills {
+  margin-top: 52px;
+}
+
+.title {
+  padding-left: 4px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+}
+
+.board {
+  margin: 17px 0 16px;
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 24px 0;
+  justify-items: center;
+  list-style: none;
+}
+
+:global(:root[data-theme="light"]) .board {
+  background: linear-gradient(#fefefe, #f1f0ee);
+}
+
+.skill {
+  position: relative;
+  display: block;
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skill img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.skill:hover img,
+.skill:focus img {
+  transform: scale(1.1);
+}
+
+.skill:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* black logos: light in the dark theme, original in the light theme */
+.skill .dark {
+  filter: invert(1) hue-rotate(180deg) brightness(1.2);
+}
+
+:global(:root[data-theme="light"]) .skill .dark {
+  filter: none;
+}
+
+/* the name, in a bubble above the logo */
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  z-index: 5;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #1f1f22;
+  color: #f4f4f5;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.skill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  border: 6px solid transparent;
+  border-top-color: #1f1f22;
+  border-bottom: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.skill:hover .tip,
+.skill:focus .tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.skill:hover::after,
+.skill:focus::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 1000px) {
+  .board {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .board {
+    padding: 22px 12px;
+    gap: 20px 0;
+  }
+  .skill img {
+    width: 30px;
+    height: 30px;
+  }
+  .tip {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  /* keep the bubbles of the first and last column on the screen */
+  li:nth-child(8n + 1) .tip {
+    left: -8px;
+    transform: none;
+  }
+  li:nth-child(8n) .tip {
+    left: auto;
+    right: -8px;
+    transform: none;
+  }
+  li:nth-child(8n + 1) .skill:is(:hover, :focus) .tip,
+  li:nth-child(8n) .skill:is(:hover, :focus) .tip {
+    transform: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .skill img {
+    width: 25px;
+    height: 25px;
+  }
+}
