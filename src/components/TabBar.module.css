@@ -1,0 +1,82 @@
+/* Phones only: a floating glass pill */
+.bar {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .bar {
+    --glass: rgba(24, 24, 27, 0.68);
+    --edge: rgba(255, 255, 255, 0.14);
+    --pill: rgba(255, 255, 255, 0.15);
+    position: fixed;
+    left: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 30; /* above the page, under the bee and the project window */
+    display: flex;
+    width: min(360px, calc(100vw - 32px));
+    height: 60px;
+    padding: 4px;
+    border: 1px solid var(--edge);
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: var(--text-strong);
+    transform: translateX(-50%);
+  }
+
+  :global(:root[data-theme="light"]) .bar {
+    --glass: rgba(255, 255, 255, 0.72);
+    --edge: rgba(0, 0, 0, 0.1);
+    --pill: rgba(0, 0, 0, 0.09);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  }
+}
+
+.pill {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: calc((100% - 8px) / 4);
+  border-radius: 999px;
+  background: var(--pill);
+  transition: transform 0.4s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.tab {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab svg {
+  width: 25px;
+  height: 25px;
+}
+
+.tab img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tab svg,
+.tab img {
+  transition: transform 0.15s ease;
+}
+
+.tab:active svg,
+.tab:active img {
+  transform: scale(0.88);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: -3px;
+}

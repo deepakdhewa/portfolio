@@ -30,7 +30,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <Garden />
 
-      <div className={`card ${styles.contact}`}>
+      <div id="contact" className={`card ${styles.contact}`}>
         {contact.email && (
           <button className={styles.email} onClick={copy} aria-label={`Copy email ${contact.email}`}>
             <span ref={emailRef}>{contact.email}</span>

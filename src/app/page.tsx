@@ -7,6 +7,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { projects, routes } from "@/data/content";
 import Lantern from "@/components/Lantern";
 import Footer from "@/components/Footer";
+import TabBar from "@/components/TabBar";
 import AgentView from "@/components/AgentView";
 import styles from "./page.module.css";
 
@@ -24,7 +25,7 @@ export default function Home() {
           <Work />
           <Skills />
           <Contributions />
-          <section className={styles.projects}>
+          <section id="projects" className={styles.projects}>
             {projects.featured.map((p) => (
               <ProjectCard key={p.name} project={p} featured />
             ))}
@@ -43,6 +44,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
+      <TabBar />
     </>
   );
 }
