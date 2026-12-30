@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { themeInitScript } from "@/lib/theme";
 import ClickSound from "@/components/ClickSound";
 import Bee from "@/components/Bee";
 import { allProjects, analytics, contact, github, profile, skills, socials, work } from "@/data/content";
 import "./globals.css";
 
-const sans = Schibsted_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Schibsted Grotesk, kept in the repo so builds never depend on Google Fonts
+const sans = localFont({
+  src: "../fonts/SchibstedGrotesk.woff2",
+  weight: "400 900",
+  // same characters as the Google Fonts version; the rest (like arrows) use the system font
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
   variable: "--font-sans",
 });
 
