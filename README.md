@@ -1,6 +1,9 @@
 # Portfolio
 
 Deepak Dhewa's portfolio: Next.js (App Router), TypeScript and CSS Modules.
+
+**Live site:** https://deepakdhewa.pages.dev
+
 Design and original code by Ritu Patil (https://ritupatil.me), used with permission.
 
 ```bash
