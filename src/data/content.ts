@@ -1,5 +1,4 @@
 // All editable portfolio content lives here.
-export const isDev = process.env.NODE_ENV === "development";
 
 export const profile = {
   name: "Deepak Dhewa",

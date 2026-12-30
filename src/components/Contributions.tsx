@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { contributions, github, isDev } from "@/data/content";
+import { contributions, github } from "@/data/content";
 import styles from "./Contributions.module.css";
 
 // Contribution levels 0–4 (theme-aware, defined in globals.css)
@@ -57,8 +57,7 @@ export default function Contributions() {
       .catch(() => setFailed(true));
   }, []);
 
-  // no GitHub username yet: placeholder locally, hidden in production
-  if (!github.username && !isDev) return null;
+  if (!github.username) return null;
 
   const grid = cal ? layout(cal.days) : null;
 
@@ -67,7 +66,7 @@ export default function Contributions() {
       <header className={styles.header}>
         <div>
           <h2 className={styles.total}>
-            {cal ? `${cal.total.toLocaleString("en-US")} contributions` : failed ? "My contributions" : !github.username ? "[your GitHub username]" : "Loading contributions…"}
+            {cal ? `${cal.total.toLocaleString("en-US")} contributions` : failed ? "My contributions" : "Loading contributions…"}
           </h2>
           <p className={styles.period}>{contributions.period}</p>
         </div>

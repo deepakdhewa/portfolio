@@ -1,4 +1,4 @@
-import { isDev, type Project } from "@/data/content";
+import type { Project } from "@/data/content";
 import XEmbed from "./XEmbed";
 import YouTubeEmbed from "./YouTubeEmbed";
 import { isXPost, youTubeId } from "@/lib/video";
@@ -55,13 +55,11 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         )}
       </div>
 
-      {featured && (video || image || isDev) && (
+      {featured && (video || image) && (
         <div className={`${styles.launch} ${video || image ? styles.hasVideo : ""} ${video && isXPost(video) ? styles.launchX : ""}`}>
           {!video && image ? (
             <img src={image} alt={`${project.name} screenshot`} />
-          ) : !video ? (
-            <span className={styles.launchEmpty}>[video or screenshot]</span>
-          ) : youTubeId(video) ? (
+          ) : !video ? null : youTubeId(video) ? (
             <YouTubeEmbed id={youTubeId(video)!} title={`${project.name} launch video`} />
           ) : isXPost(video) ? (
             <XEmbed url={video} />
