@@ -3,7 +3,7 @@
 export const profile = {
   name: "Deepak Dhewa",
   location: "Bhiwani, Haryana",
-  intro: "i like equities ;)", // \n starts a new line
+  intro: "student | developer\ni love equities and tmkoc ;)", // \n starts a new line
   photo: "/images/profile.jpg",
   // used in search results, link previews and /llms.txt
   summary:
