@@ -47,8 +47,12 @@ export const metadata: Metadata = {
       { url: "/icon.png?v=3", type: "image/png", sizes: "192x192" },
       { url: "/favicon.ico?v=3", sizes: "any" },
     ],
-    // white on dark: iPhones in dark mode turn a white background black, which hid the black lines
-    apple: "/apple-touch-icon.png?v=4",
+    // Home-screen icons. An iPhone picks one when the site is added and keeps it; ones that ignore
+    // `media` take the first. The light one is see-through, with a white face so it survives dark mode.
+    apple: [
+      { url: "/apple-touch-icon.png?v=4", sizes: "180x180", media: "(prefers-color-scheme: dark)" },
+      { url: "/apple-touch-icon-light.png?v=1", sizes: "180x180", media: "(prefers-color-scheme: light)" },
+    ],
   },
 };
 
