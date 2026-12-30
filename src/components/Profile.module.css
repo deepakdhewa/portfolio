@@ -139,3 +139,13 @@
     font-size: 18px;
   }
 }
+
+/* small screens: room for the open song card, so it never covers Skills */
+@media (max-width: 899px) {
+  .profile {
+    transition: margin-top 0.35s cubic-bezier(0.3, 1.2, 0.5, 1), margin-bottom 0.3s ease;
+  }
+  .profile:has([data-song]) {
+    margin-bottom: 260px;
+  }
+}

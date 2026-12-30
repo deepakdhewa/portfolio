@@ -1,0 +1,185 @@
+/* The YouTube player must stay visible and at least 200 × 200 on screen (their rules).
+   Desktop is drawn at 80%, so 250px here is 200px there. */
+.card {
+  --side: 250px;
+  --tint: #35525f; /* the sky and grass of the cover */
+  --tint-2: #26381f;
+  position: absolute;
+  /* desktop: the empty space between the name and the disc, above Skills */
+  right: calc(100% + 14px);
+  top: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--tint), var(--tint-2));
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  animation: pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.player {
+  width: 500px;
+  display: flex;
+}
+
+.cover {
+  flex: none;
+  width: var(--side);
+  height: var(--side);
+  background: #111;
+  overflow: hidden;
+}
+
+.cover iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.title:hover {
+  text-decoration: underline;
+}
+
+.artist {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.controls {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.play {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  transition: transform 0.15s ease;
+}
+
+.play:hover {
+  transform: scale(1.06);
+}
+
+.play:disabled {
+  opacity: 0.5;
+}
+
+.play:focus-visible,
+.track input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.track {
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.track input {
+  display: block;
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 4px;
+  background: linear-gradient(to right, #fff var(--done), rgba(255, 255, 255, 0.3) var(--done));
+  cursor: pointer;
+}
+
+.track input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.track input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.times {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+/* Phones and small windows: under the social icons. Profile.module.css makes room, so nothing is covered. */
+@media (max-width: 899px) {
+  .card {
+    --side: 200px; /* no 80% scale here */
+    right: -8px;
+    top: calc(100% + 14px);
+    width: min(420px, calc(100vw - 32px));
+  }
+  .info {
+    padding: 16px 12px 12px;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .artist {
+    font-size: 14px;
+  }
+  .player .controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .player .track {
+    width: 100%;
+    flex: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .card {
+    right: 0;
+  }
+  .player .info {
+    padding: 12px 8px 10px;
+  }
+  .player .title {
+    font-size: 15px;
+  }
+}

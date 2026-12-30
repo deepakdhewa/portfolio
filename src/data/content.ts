@@ -27,9 +27,11 @@ export const analytics = {
   goatcounter: "", // TODO: "https://YOUR-CODE.goatcounter.com/count"
 };
 
-// The music disc: a Spotify track id (the part after /track/ in a share link)
+// The music disc: a YouTube video id (the part after v= in a link). YouTube plays the whole song without a login.
 export const music = {
-  spotifyTrack: "0iAV4HUaAXBZ4U1EBNVM94", // I Met Her Again, Maan Panu & tav
+  youtubeId: "NWteiffQNlw",
+  title: "I Met Her Again",
+  artist: "Maan Panu, tav",
 };
 
 // Icons under the intro.
