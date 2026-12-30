@@ -4,6 +4,11 @@
   --side: 250px;
   --tint: #35525f; /* the sky and grass of the cover */
   --tint-2: #26381f;
+  --ink: #fff;
+  --soft: rgba(255, 255, 255, 0.75);
+  --rail: rgba(255, 255, 255, 0.3);
+  --on-ink: #111;
+  --shadow: rgba(0, 0, 0, 0.45);
   position: absolute;
   /* desktop: the empty space between the name and the disc, above Skills */
   right: calc(100% + 14px);
@@ -11,9 +16,19 @@
   border-radius: 18px;
   overflow: hidden;
   background: linear-gradient(160deg, var(--tint), var(--tint-2));
-  color: #fff;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  box-shadow: 0 18px 40px var(--shadow);
   animation: pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+:global(:root[data-theme="light"]) .card {
+  --tint: #dcebf3;
+  --tint-2: #e4ecd4;
+  --ink: #18181b;
+  --soft: #52525b;
+  --rail: rgba(0, 0, 0, 0.18);
+  --on-ink: #fff;
+  --shadow: rgba(0, 0, 0, 0.16);
 }
 
 .player {
@@ -59,7 +74,7 @@
   margin-top: 2px;
   font-size: 16px;
   line-height: 1.3;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--soft);
 }
 
 .controls {
@@ -76,8 +91,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #fff;
-  color: #111;
+  background: var(--ink);
+  color: var(--on-ink);
   transition: transform 0.15s ease;
 }
 
@@ -91,7 +106,7 @@
 
 .play:focus-visible,
 .track input:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -108,7 +123,7 @@
   appearance: none;
   -webkit-appearance: none;
   border-radius: 4px;
-  background: linear-gradient(to right, #fff var(--done), rgba(255, 255, 255, 0.3) var(--done));
+  background: linear-gradient(to right, var(--ink) var(--done), var(--rail) var(--done));
   cursor: pointer;
 }
 
@@ -117,7 +132,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--ink);
 }
 
 .track input::-moz-range-thumb {
@@ -125,7 +140,7 @@
   height: 12px;
   border: 0;
   border-radius: 50%;
-  background: #fff;
+  background: var(--ink);
 }
 
 .times {
@@ -134,7 +149,7 @@
   justify-content: space-between;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--soft);
 }
 
 @keyframes pop {
