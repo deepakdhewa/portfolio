@@ -110,7 +110,7 @@ const slot: Project = {
   name: "Slot",
   description: ["VTOP, sorted. A simpler view", "of the VIT student portal."],
   status: "In progress",
-  logo: "/icons/projects/slot.png",
+  logo: "/icons/projects/slot.svg",
   image: "/images/projects/slot.jpg",
 };
 

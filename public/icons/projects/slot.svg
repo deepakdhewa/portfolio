@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 8 84 84" role="img" aria-label="Slot">
+  <rect width="100" height="100" rx="24" fill="#fff"/>
+  <g fill="none" stroke="#171717" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.4 22.1) scale(.33)">
+    <path d="M49 57C36 57 20 60 15 69C13 80 60 86 60 100C58 114 28 112 12 100M81 12C82 42 80 74 82 106M126 64C112 66 105 78 106 90C111 104 134 106 148 98C161 90 160 76 149 68C142 63 134 62 126 64ZM188 31C189 58 189 84 192 100C196 110 208 111 217 103C221 98 220 94 221 88M171 60C186 56 202 53 218 52"/>
+    <path d="M14 157Q125 139 238 130"/>
+  </g>
+</svg>
