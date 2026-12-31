@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { music } from "@/data/content";
 import styles from "./SongPlayer.module.css";
 
@@ -20,7 +20,7 @@ declare global {
   }
 }
 
-// YouTube's own player script, loaded the first time the disc is clicked
+// YouTube's own player script, loaded only when a player is needed
 let api: Promise<YTApi> | null = null;
 function loadApi() {
   api ??= new Promise<YTApi>((resolve, reject) => {
@@ -54,15 +54,32 @@ function PlayIcon({ playing = false }: { playing?: boolean }) {
   );
 }
 
-/** The song card. The cover is the real YouTube player, which plays the whole song; the controls are ours. */
-export default function SongPlayer() {
+export type Song = { play(): void; pause(): void };
+
+/**
+ * The song card. The cover is the real YouTube player, which plays the whole song; the controls are ours.
+ * While it isn't open, it is hidden and silent, but YouTube is already loaded.
+ */
+export default function SongPlayer({ open, ref }: { open: boolean; ref: Ref<Song> }) {
   const cover = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
+  const wanted = useRef(open); // the disc was clicked, maybe before YouTube was ready
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState(0);
+
+  useImperativeHandle(ref, () => ({
+    play() {
+      wanted.current = true;
+      player.current?.playVideo();
+    },
+    pause() {
+      wanted.current = false;
+      player.current?.pauseVideo();
+    },
+  }));
 
   useEffect(() => {
     let gone = false;
@@ -77,14 +94,14 @@ export default function SongPlayer() {
           videoId: music.youtubeId,
           width: "100%",
           height: "100%",
-          playerVars: { autoplay: 1, controls: 0, rel: 0, playsinline: 1, origin: location.origin },
+          playerVars: { controls: 0, rel: 0, playsinline: 1, origin: location.origin },
           events: {
             onReady: () => {
               if (gone) return;
               player.current = p;
               setLength(p.getDuration());
               setReady(true);
-              p.playVideo();
+              if (wanted.current) p.playVideo();
             },
             onStateChange: (e: { data: number }) => {
               if (gone) return;
@@ -111,7 +128,7 @@ export default function SongPlayer() {
   }, [playing]);
 
   return (
-    <div className={`${styles.card} ${styles.player}`} data-song role="region" aria-label="Music player">
+    <div className={`${styles.card} ${styles.player} ${open ? "" : styles.waiting}`} data-song={open || undefined} role="region" aria-label="Music player">
       <div className={styles.cover} ref={cover} />
       <div className={styles.info}>
         <a className={styles.title} href={watch} target="_blank" rel="noreferrer">
