@@ -97,6 +97,11 @@ img {
   display: none;
 }
 
+/* While a window lies over the page, the page behind it stays where it is */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 /* Shared card surface used across sections */
 .card {
   background: var(--card-bg);

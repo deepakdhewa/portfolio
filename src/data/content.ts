@@ -181,6 +181,15 @@ export const contact = {
   copyright: "© 2026 Deepak Dhewa",
 };
 
+// The "message me" box, all in small letters
+export const messages = {
+  about: "ask about my work, suggest something, or just say hi. i read every message, and you can see my reply here.",
+  closing: "built with ❤️ and plenty of caffeine! ☕",
+  // the mail that a click on the address starts
+  mailSubject: "Hello from your portfolio",
+  mailDraft: "Hi Deepak,\n\nI saw your portfolio, and I am writing about:\n\n\nThanks,\n",
+};
+
 export const routes = {
   home: "/",
   projects: "/projects",

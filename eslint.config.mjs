@@ -22,6 +22,8 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      "worker/node_modules/**",
+      "worker/.wrangler/**",
     ],
   },
 ];

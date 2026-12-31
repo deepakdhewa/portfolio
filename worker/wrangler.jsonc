@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-messages",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Nobody can open the Worker directly. Only the website passes requests on to it
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "portfolio-messages",
+      "database_id": "834624c8-466a-470c-b932-7fefd548c75f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Every 5 minutes: tries again with messages that Telegram hasn't got yet
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "SITE": "https://deepakdhewa.pages.dev",
+    "TELEGRAM": "https://api.telegram.org"
+  },
+  // TELEGRAM_TOKEN and TELEGRAM_CHAT are secrets. telegram.sh saves them in Cloudflare
+  "observability": {
+    "enabled": true,
+    // only what the code prints, not the details of every visitor
+    "logs": { "enabled": true, "invocation_logs": false },
+    // must stay off: traces would save the address at Telegram, and it has the bot's token in it
+    "traces": { "enabled": false }
+  }
+}

@@ -1,0 +1,523 @@
+/* The round button, at the bottom right of every page */
+.opener {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--text-strong);
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opener:hover {
+  transform: scale(1.06);
+}
+
+.opened {
+  background: var(--bg);
+  border-color: var(--border);
+  color: var(--text-strong);
+}
+
+@media (max-width: 700px) {
+  .opener {
+    right: 16px;
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 60px + 12px); /* above the tab bar */
+    z-index: 30;
+  }
+}
+
+.bubbleIcon {
+  position: relative;
+  display: grid;
+}
+
+.dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f0402f;
+  border: 2px solid var(--text-strong);
+}
+
+/* The window. The visitor's color is the site's strongest one: white in the dark, black in the light */
+.window {
+  --surface: #141416;
+  --grey: #29292d;
+  --field: #1c1c1f;
+  --danger: #ff7a6e;
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+:global(:root[data-theme="light"]) .window {
+  --surface: #fff;
+  --grey: #f0f0f2;
+  --field: #fff;
+  --danger: #c2261a;
+}
+
+.window[open] {
+  display: flex;
+  animation: rise 0.2s ease-out;
+}
+
+.window::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* the panel stands above the button, and grows out of it */
+.chat {
+  position: fixed;
+  inset: auto 24px 92px auto;
+  z-index: 45;
+  width: 384px;
+  max-height: min(600px, calc(100dvh - 108px));
+  margin: 0;
+  transform-origin: calc(100% - 28px) 100%;
+}
+
+.chat[open] {
+  animation: grow 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+@media (max-width: 700px) {
+  .chat {
+    inset: auto 12px max(12px, env(safe-area-inset-bottom)) 12px;
+    width: auto;
+    max-height: min(640px, calc(100dvh - 24px));
+  }
+}
+
+.small {
+  width: min(380px, calc(100vw - 32px));
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.body {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* only on screens too low for the form */
+}
+
+.ask {
+  padding: 22px;
+}
+
+.close {
+  flex: none;
+  margin-left: auto;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.close:hover {
+  color: var(--text-strong);
+  background: var(--surface);
+}
+
+.title {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+
+.about {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* ---- the first message ---- */
+.ask .about {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.first {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.first textarea {
+  height: 116px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.window textarea {
+  width: 100%;
+  resize: none;
+  font: inherit;
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--text-strong);
+  background: var(--field);
+}
+
+.window textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.first textarea:focus {
+  outline: none;
+  border-color: var(--text-strong);
+  box-shadow: 0 0 0 1px var(--text-strong);
+}
+
+.under {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.primary,
+.secondary,
+.danger {
+  height: 46px;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.primary {
+  height: 42px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  background: var(--text-strong);
+  color: var(--bg);
+}
+
+.primary:hover {
+  opacity: 0.9;
+}
+
+.primary:disabled {
+  opacity: 0.6;
+}
+
+.secondary {
+  border: 1px solid var(--border);
+}
+
+.secondary:hover {
+  border-color: var(--muted);
+}
+
+.danger {
+  background: #b3261e;
+  color: #fff;
+}
+
+.danger:hover {
+  background: #97201a;
+}
+
+.choice {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.note {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-strong);
+}
+
+.note:not(:empty) {
+  margin-top: 10px;
+}
+
+.mail {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.mail a {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.closing {
+  margin-top: 8px;
+  text-wrap: balance;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ---- the chat ---- */
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 13px 14px 13px 18px;
+  background: var(--grey);
+  border-bottom: 1px solid var(--border);
+}
+
+.who img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.who h2 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-strong);
+}
+
+.who p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.lines {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 130px;
+  margin: 0 -10px 14px;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-radius: 12px;
+}
+
+.lines li {
+  flex: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.lines li:first-child {
+  margin-top: 0;
+}
+
+.lines .theirs {
+  align-items: flex-start;
+}
+
+.lines .closeBy {
+  margin-top: 4px;
+}
+
+.day {
+  align-self: center;
+  margin-bottom: 10px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--grey);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* a short text has the time beside it, a long one below */
+.line {
+  max-width: 85%;
+  padding: 8px 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  column-gap: 11px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--text-strong);
+  color: var(--bg);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.theirs .line {
+  border-radius: 20px 20px 20px 6px;
+  background: var(--grey);
+  color: var(--text-strong);
+}
+
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+
+.seen {
+  margin: 4px 4px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.write {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--field);
+}
+
+.write:focus-within {
+  border-color: var(--text-strong);
+}
+
+.write textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 128px;
+  padding: 8px 6px 8px 14px;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+
+.arrow {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--text-strong);
+  color: var(--bg);
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.delete {
+  align-self: flex-end;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.delete:hover {
+  color: var(--danger);
+}
+
+.window button:focus-visible,
+.window a:focus-visible,
+.lines:focus-visible,
+.opener:focus-visible {
+  outline: 2px solid var(--text-strong);
+  outline-offset: 3px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* small, low phones: the whole form in view */
+@media (max-height: 620px) {
+  .first textarea {
+    height: 92px;
+  }
+}

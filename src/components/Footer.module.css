@@ -8,9 +8,9 @@
 .contact {
   position: relative;
   z-index: 1;
-  width: 321px;
-  height: 125px;
+  width: min(321px, calc(100% - 32px));
   margin: 23px auto 0;
+  height: 125px;
   padding-top: 21px;
   display: flex;
   flex-direction: column;
@@ -58,4 +58,11 @@
 
 .copyright {
   margin-top: 38px;
+}
+
+/* phones: room for the floating message button above the tab bar */
+@media (max-width: 700px) {
+  .footer {
+    height: 306px;
+  }
 }

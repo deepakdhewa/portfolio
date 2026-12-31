@@ -3,10 +3,13 @@
 import { useRef, useState } from "react";
 import { contact } from "@/data/content";
 import Garden from "./Garden";
+import { MessageButton, MessageDialog } from "./MessageDeveloper";
+import { useChat } from "@/lib/useChat";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
+  const chat = useChat();
   const emailRef = useRef<HTMLSpanElement>(null);
 
   const copy = async () => {
@@ -39,6 +42,8 @@ export default function Footer() {
         )}
         <p className={styles.copyright}>{copied ? "Email copied!" : contact.copyright}</p>
       </div>
+      <MessageButton chat={chat} />
+      <MessageDialog chat={chat} />
     </footer>
   );
 }
