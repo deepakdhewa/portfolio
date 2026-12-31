@@ -26,7 +26,7 @@ export default function ProjectCard({ project, featured = false }: { project: Pr
         <h3 className={styles.name}>
           {project.logo && <img className={styles.logo} src={project.logo} alt="" width={40} height={40} />}
           {project.name}
-          {status && <span className={styles.status}>{status}</span>}
+          {status && <span className={`status-pill ${styles.status}`}>{status}</span>}
         </h3>
         <p className={styles.description}>
           {project.description.map((line) => (

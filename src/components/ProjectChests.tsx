@@ -78,7 +78,7 @@ export default function ProjectChests({ items }: { items: Repo[] }) {
                 <div className={styles.titleRow}>
                   <h2 id="chest-title">{item.name}</h2>
                   {item.status && (
-                    <span className={styles.lang}>{item.status}</span>
+                    <span className="status-pill">{item.status}</span>
                   )}
                   {item.language && (
                     <span className={styles.lang}>{item.language}</span>

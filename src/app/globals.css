@@ -9,6 +9,7 @@
   --text-strong: #fff;
   --icon-filter: none;
   --slot-label: #52525b;
+  --pill-bg: #1c1c1f;
   /* contribution levels 0–4 */
   --c0: #161b22;
   --c1: #0e4429;
@@ -28,6 +29,7 @@
   --text-strong: #09090b;
   --icon-filter: brightness(0.35);
   --slot-label: #a1a1aa;
+  --pill-bg: #f4f4f5;
   --c0: #ebedf0;
   --c1: #9be9a8;
   --c2: #40c463;
@@ -107,4 +109,34 @@ html:has(dialog:modal) {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 28px;
+}
+
+/* A project's label, e.g. "In progress": a grey pill with a slowly pulsing green dot */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 99px;
+  background: var(--pill-bg);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c4);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.35;
+  }
 }
