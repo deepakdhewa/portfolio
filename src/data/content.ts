@@ -207,7 +207,7 @@ export const allProjects = repos.filter((p) => SHOW_FOCUSKARO || p.name !== "Foc
 
 export const contact = {
   email: "deepakdhewa26@gmail.com",
-  copyright: "© 2026 Deepak Dhewa",
+  copyright: "© 2027 Deepak Dhewa",
 };
 
 // The "message me" box, all in small letters
