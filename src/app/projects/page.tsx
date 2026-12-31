@@ -7,7 +7,7 @@ import styles from "./projects.module.css";
 
 export const metadata: Metadata = {
   title: `Projects · ${profile.name}`,
-  description: `What ${profile.name} has built: DropKaro, for sending files between your phone and any computer.`,
+  description: `What ${profile.name} has built: DropKaro, for sending files between your phone and any computer, and Slot, a simpler view of the VIT student portal.`,
 };
 
 export default function Projects() {
@@ -20,7 +20,7 @@ export default function Projects() {
         <header className={styles.header}>
           <h1>What I&rsquo;ve built.</h1>
           <p>
-            A file sharing site.
+            A file sharing site, and a browser extension on the way.
           </p>
         </header>
 

@@ -105,6 +105,15 @@ const dropKaro: Project = {
   site: { label: "How it works", href: "https://dropkaro.pages.dev/help/how-it-works" },
 };
 
+// Still being built, so there is no link yet; add `primary` here and `site` or `repo` below when it is out
+const slot: Project = {
+  name: "Slot",
+  description: ["VTOP, sorted. A simpler view", "of the VIT student portal."],
+  status: "In progress",
+  logo: "/icons/projects/slot.png",
+  image: "/images/projects/slot.jpg",
+};
+
 const focusKaro: Project = {
   name: "FocusKaro",
   description: ["A free study timer for students", "who put things off."],
@@ -115,7 +124,7 @@ const focusKaro: Project = {
 
 export const projects = {
   /** Wide cards, screenshot or video on the right */
-  featured: SHOW_FOCUSKARO ? [dropKaro, focusKaro] : [dropKaro],
+  featured: SHOW_FOCUSKARO ? [dropKaro, slot, focusKaro] : [dropKaro, slot],
   /** Smaller cards, two per row, below the wide ones */
   pair: [] as Project[],
 };
@@ -151,6 +160,26 @@ const repos: Repo[] = [
         "View PDFs, pictures, code and videos before downloading",
       ],
       stack: ["Cloudflare"],
+    },
+  },
+  {
+    name: "Slot",
+    description: "A browser extension that gives VIT students a simpler, unofficial view of VTOP, the student portal.",
+    status: "In progress",
+    image: "/images/projects/slot.jpg",
+    overview: {
+      tagline: "VTOP, sorted.",
+      about: [
+        "Slot is a browser extension that gives VIT students a simpler view of VTOP, the student portal. It is unofficial and still being built. The screenshot shows made-up data.",
+      ],
+      highlights: [
+        "Home shows the next class, its room and what is left today",
+        "Timetable by day or week",
+        "Attendance for each course, with how many classes you can miss and stay at 75%",
+        "Exams, grades, assignments and the academic calendar in one place",
+        "One button brings back the original VTOP",
+      ],
+      stack: ["JavaScript", "Chrome extension"],
     },
   },
   {

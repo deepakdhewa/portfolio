@@ -187,6 +187,11 @@
   object-position: center top;
 }
 
+/* No links yet, so no buttons under it */
+.window .body:last-child {
+  padding-bottom: 24px;
+}
+
 .tagline {
   font-size: 19px;
   font-weight: 600;
