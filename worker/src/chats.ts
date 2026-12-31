@@ -66,15 +66,23 @@ export async function waiting(db: D1Database) {
 export const arrived = (db: D1Database, id: number, phone: string) =>
   db.prepare("UPDATE OR IGNORE chat_lines SET phone_id = ? WHERE id = ?").bind(phone, id).run();
 
-/** My reply. `to` can be the visitor's message, or an older reply of mine. Says if the conversation is still there. */
+/**
+ * My reply. `to` can be the visitor's message, or an older reply of mine. Says if the conversation is still there.
+ * Who answers has read it, so everything up to that message counts as seen.
+ */
 export async function reply(db: D1Database, to: string, phone: string, text: string) {
-  const found = await db.prepare("SELECT chat_hash FROM chat_lines WHERE phone_id = ?").bind(to).first<{ chat_hash: string }>();
+  const found = await db.prepare("SELECT id, chat_hash FROM chat_lines WHERE phone_id = ?").bind(to).first<{ id: number; chat_hash: string }>();
   if (!found) return false;
   // Telegram sometimes sends the same reply twice. It is only saved once
-  await db
-    .prepare("INSERT OR IGNORE INTO chat_lines (chat_hash, at, developer, text, phone_id) VALUES (?, ?, 1, ?, ?)")
-    .bind(found.chat_hash, now(), text, phone)
-    .run();
+  await db.batch([
+    db
+      .prepare("INSERT OR IGNORE INTO chat_lines (chat_hash, at, developer, text, phone_id) VALUES (?, ?, 1, ?, ?)")
+      .bind(found.chat_hash, now(), text, phone),
+    // a line without a phone_id isn't in my Telegram yet, so I can't have read it
+    db
+      .prepare("UPDATE chat_lines SET seen = 1 WHERE chat_hash = ? AND id <= ? AND developer = 0 AND phone_id IS NOT NULL")
+      .bind(found.chat_hash, found.id),
+  ]);
   return true;
 }
 

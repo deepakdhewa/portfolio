@@ -17,7 +17,7 @@ const SITE = `http://localhost:${PORT}`;
 const folder = new URL("..", import.meta.url).pathname;
 const place = mkdtempSync(join(tmpdir(), "portfolio-messages-"));
 
-type Sent = { text: string; message_id: number; reply_parameters?: { message_id: number }; parse_mode?: string };
+type Sent = { text: string; reply_markup?: object; message_id: number; reply_parameters?: { message_id: number }; parse_mode?: string };
 let sent: Sent[] = [];
 let hooks: { url: string; secret_token: string; allowed_updates: string[] }[] = [];
 let down = false;
@@ -116,6 +116,14 @@ const press = (id: number, chat = ME) => tell({ callback_query: { id: "55", data
 const timer = async () => assert.equal((await fetch(`${SITE}/__scheduled?cron=*`)).status, 200);
 const older = (seconds: number) => db.exec(`UPDATE chat_lines SET at = at - ${seconds}`);
 
+/** Does something while Telegram is down, and waits until the Worker has tried and failed once more. */
+async function refused(what: () => Promise<unknown>) {
+  const failures = () => logs.split("did not take sendMessage: 502").length;
+  const before = failures();
+  await what();
+  await until(() => failures() > before);
+}
+
 test("a reply reaches only the right visitor", async () => {
   const [asha, ravi] = [visitor(), visitor()];
   const first = await asha.arrive("Hi, Asha here");
@@ -146,7 +154,7 @@ test("what goes to Telegram, and the replies are switched on", async () => {
   assert.equal(sent[0].text, "New message from your portfolio\n\nOne");
   assert.equal(sent[0].reply_parameters, undefined);
   assert.equal(sent[1].reply_parameters!.message_id, first);
-  assert.ok(sent.every((one) => !one.parse_mode));
+  assert.ok(sent.every((one) => !one.parse_mode && !one.reply_markup));
   await until(() => hooks.length === 2);
   assert.deepEqual(hooks[0], { url: `${SITE}/api/telegram`, secret_token: SECRET, allowed_updates: ["message", "message_reaction", "callback_query"] });
 });
@@ -160,7 +168,31 @@ test("a reply to my own reply arrives, and the same reply is saved once", async 
   assert.deepEqual(await asha.texts(), ["V: Hi", "D: Hello", "D: One more thing"]);
 });
 
-test("seen with the button and with a thumbs up", async () => {
+test("a reply marks everything up to that message as seen", async () => {
+  const [asha, ravi] = [visitor(), visitor()];
+  await ravi.arrive("Hi, Ravi here");
+  await asha.arrive("One");
+  const two = await asha.arrive("Two");
+  await asha.arrive("Three");
+  await reply(two, "Hello", 6001);
+  assert.deepEqual(await asha.texts(), ["V: One", "V: Two", "V: Three", "D: Hello"]);
+  assert.deepEqual(await asha.seen(), [1, 1, 0, 0]);
+  assert.deepEqual(await ravi.seen(), [0]); // another visitor's message stays as it is
+  await reply(6001, "One more thing");
+  assert.deepEqual(await asha.seen(), [1, 1, 1, 0, 0]);
+});
+
+test("a message that isn't in Telegram yet doesn't count as seen", async () => {
+  const asha = visitor();
+  down = true;
+  await refused(() => asha.say("Waiting"));
+  down = false;
+  const two = await asha.arrive("Two");
+  await reply(two, "Hello");
+  assert.deepEqual(await asha.seen(), [0, 1, 0]);
+});
+
+test("seen with a thumbs up, and with the button on old messages", async () => {
   const asha = visitor();
   const [one, two] = [await asha.arrive("One"), await asha.arrive("Two")];
   const pressed = await press(one);
@@ -238,8 +270,7 @@ test("200 messages a day from everybody", async () => {
 test("when Telegram is down, the message is sent once later", async () => {
   const asha = visitor();
   down = true;
-  await asha.say("Can you hear me?");
-  await until(() => logs.includes("did not take sendMessage: 502"));
+  await refused(() => asha.say("Can you hear me?"));
   down = false;
   await timer();
   assert.equal(sent.length, 0); // the newest minute is left out

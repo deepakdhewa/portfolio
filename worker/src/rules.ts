@@ -78,7 +78,6 @@ export function forTelegram(chat: string, message: string, previous?: number) {
     chat_id: chat,
     text: `New message from your portfolio\n\n${message}`,
     link_preview_options: { is_disabled: true },
-    reply_markup: { inline_keyboard: [[{ text: "👍 Seen", callback_data: "seen" }]] },
     ...(previous && { reply_parameters: { message_id: previous, allow_sending_without_reply: true } }),
   };
 }
@@ -99,6 +98,7 @@ export function readTelegram(body: string, chat: string): FromTelegram {
   const id = message?.message_id;
   if (!Number.isInteger(id) || !chat || String(message.chat?.id) !== chat) return nothing;
 
+  // New messages have no Seen button any more, but the first ones in my Telegram still do
   if (press) return press.data === "seen" ? { kind: "seen", id, seen: true, button: String(press.id) } : nothing;
   if (reaction) {
     const [before, after] = [reaction.old_reaction, reaction.new_reaction].map(thumbsUp);
