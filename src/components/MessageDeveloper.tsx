@@ -256,7 +256,7 @@ export function MessageDialog({ chat }: { chat: Chat }) {
           <h2 id="delete-title" className={styles.title}>
             delete this conversation?
           </h2>
-          <p className={styles.about}>it is deleted here and on the server. what you already sent stays in the developer&rsquo;s telegram.</p>
+          <p className={styles.about}>it is deleted here and on the server.</p>
           <div className={styles.choice}>
             <button className={styles.secondary} onClick={() => setAsking(false)}>
               keep it
