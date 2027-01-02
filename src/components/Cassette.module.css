@@ -1,0 +1,100 @@
+.wrap {
+  position: absolute;
+  right: 24px;
+  top: 76px;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.cassette {
+  display: block;
+  padding: 6px;
+  cursor: pointer;
+  transform: rotate(-8deg);
+  transition: transform 0.2s ease;
+}
+
+/* 60 × 40 pixels of art. At the desktop's 80% scale this is 1.5 screen px per pixel */
+.body {
+  --p: 1.875px;
+  position: relative;
+  display: block;
+  width: calc(var(--p) * 60);
+  height: calc(var(--p) * 40);
+  background: url("/images/cassette/body.png") 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  animation: shake 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+
+.reel {
+  position: absolute;
+  left: calc(var(--p) * 16);
+  top: calc(var(--p) * 15);
+  width: calc(var(--p) * 9);
+  height: calc(var(--p) * 9);
+  background: url("/images/cassette/reel.png") 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.second {
+  left: calc(var(--p) * 36);
+}
+
+.cassette:hover {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+/* playing: the cassette lies still and its reels turn */
+.playing .body {
+  animation: none;
+}
+
+.playing .reel {
+  animation: turn 2.2s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* idle: a tiny shake in its own plane, nothing else */
+@keyframes shake {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: 2deg; }
+  75% { rotate: -2deg; }
+}
+
+@media (max-width: 899px) {
+  /* level with the social icons, so it never covers a longer name */
+  .wrap {
+    right: 8px;
+    top: auto;
+    bottom: -12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .body {
+    --p: 1.333px;
+  }
+}
+
+@media (max-width: 350px) {
+  .wrap {
+    right: 0;
+    bottom: -6px;
+  }
+  .body {
+    --p: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .playing .reel {
+    animation: none;
+  }
+}

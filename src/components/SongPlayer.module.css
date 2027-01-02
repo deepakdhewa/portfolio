@@ -10,7 +10,7 @@
   --on-ink: #111;
   --shadow: rgba(0, 0, 0, 0.45);
   position: absolute;
-  /* desktop: the empty space between the name and the disc, above Skills */
+  /* desktop: the empty space between the name and the cassette, above Skills */
   right: calc(100% + 14px);
   top: 0;
   border-radius: 18px;

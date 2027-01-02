@@ -63,7 +63,7 @@ export type Song = { play(): void; pause(): void };
 export default function SongPlayer({ open, ref }: { open: boolean; ref: Ref<Song> }) {
   const cover = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
-  const wanted = useRef(open); // the disc was clicked, maybe before YouTube was ready
+  const wanted = useRef(open); // the cassette was clicked, maybe before YouTube was ready
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
