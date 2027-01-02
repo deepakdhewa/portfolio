@@ -11,7 +11,7 @@
     position: fixed;
     left: 50%;
     bottom: max(14px, env(safe-area-inset-bottom));
-    z-index: 30; /* above the page, under the bee and the project window */
+    z-index: 30; /* above the page, under the butterfly and the project window */
     display: flex;
     width: min(360px, calc(100vw - 32px));
     height: 60px;

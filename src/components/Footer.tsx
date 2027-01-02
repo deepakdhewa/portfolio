@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { contact } from "@/data/content";
-import Garden from "./Garden";
+import MustardField from "./MustardField";
 import { MessageButton, MessageDialog } from "./MessageDeveloper";
 import { useChat } from "@/lib/useChat";
 import styles from "./Footer.module.css";
@@ -31,7 +31,7 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <Garden />
+      <MustardField />
 
       <div id="contact" className={`card ${styles.contact}`}>
         {contact.email && (

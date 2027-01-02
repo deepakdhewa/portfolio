@@ -46,8 +46,8 @@
   color: var(--text-strong);
 }
 
-/* the meadow from the home page, along the bottom (the bee visits it too) */
-.garden {
+/* the mustard field from the home page, along the bottom (the butterfly visits it too) */
+.field {
   position: fixed;
   left: 0;
   right: 0;

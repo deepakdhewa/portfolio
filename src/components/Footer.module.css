@@ -60,9 +60,9 @@
   margin-top: 38px;
 }
 
-/* phones: room for the floating message button above the tab bar */
+/* phones: room for the floating message button and the field above the tab bar */
 @media (max-width: 700px) {
   .footer {
-    height: 306px;
+    height: 340px;
   }
 }

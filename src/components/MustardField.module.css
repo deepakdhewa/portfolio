@@ -1,0 +1,16 @@
+.field {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 176px; /* 44 pixel rows × 4px */
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* phones: 11 rows taller, so the tab bar doesn't hide the flowers */
+@media (max-width: 700px) {
+  .field {
+    height: 220px;
+  }
+}

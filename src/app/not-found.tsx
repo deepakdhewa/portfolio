@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Garden from "@/components/Garden";
+import MustardField from "@/components/MustardField";
 import TotemPop from "@/components/TotemPop";
 import { profile, routes } from "@/data/content";
 import styles from "./not-found.module.css";
@@ -26,8 +26,8 @@ export default function NotFound() {
       <a className={styles.home} href={routes.home}>
         <span aria-hidden>←</span> Home
       </a>
-      <div className={styles.garden}>
-        <Garden />
+      <div className={styles.field}>
+        <MustardField />
       </div>
       <TotemPop />
     </main>
