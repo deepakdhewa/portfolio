@@ -1,49 +1,131 @@
 .page {
+  position: relative;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 24px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 
-.code {
-  display: flex;
-  font-size: clamp(96px, 22vw, 220px);
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+/* The scarecrow stands in the field. Everything here is measured in its art pixels (--u).
+   Wide screens are drawn at 80%, so 8.75px comes out as 7 real pixels: no uneven rows. */
+.scene {
+  --u: 8.75px;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  width: calc(var(--u) * 72);
+  height: calc(var(--u) * 82);
+  margin-left: calc(var(--u) * -36);
 }
+
+/* the pole goes on down into the field, however high the scarecrow stands */
+.scene::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 35);
+  top: calc(100% - 1px);
+  width: calc(var(--u) * 3);
+  height: 50vh;
+  background: linear-gradient(90deg, #9a6b40 calc(var(--u) * 1), #7a5230 0);
+}
+
+.four {
+  position: absolute;
+  top: calc(var(--u) * 15);
+  width: calc(var(--u) * 15);
+  height: calc(var(--u) * 25);
+  color: var(--text-strong);
+}
+.first { left: calc(var(--u) * 6); }
+.last { left: calc(var(--u) * 52); }
 
 .home {
-  margin-top: 20px;
-  display: inline-flex;
+  --wood: #c98f4a;
+  position: absolute;
+  left: calc(var(--u) * 48);
+  top: calc(var(--u) * 51);
+  width: calc(var(--u) * 20);
+  height: calc(var(--u) * 9);
+  display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--muted);
+  justify-content: center;
+  gap: 0.35em;
+  font-size: max(12px, var(--u) * 3);
+  font-weight: 700;
+  color: #2f1c0c;
+  background: var(--wood);
+  box-shadow:
+    inset 0 var(--u) 0 #e0ab66,
+    inset 0 calc(var(--u) * -1) 0 #94602a;
+  transform-origin: 50% calc(var(--u) * -4);
+  animation: sway 4s ease-in-out infinite;
 }
+
+/* the two strings */
+.home::before,
+.home::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: calc(var(--u) * 1);
+  height: calc(var(--u) * 4);
+  background: #b8a888;
+}
+.home::before { left: calc(var(--u) * 2); }
+.home::after { right: calc(var(--u) * 7); }
 
 .home:hover {
-  color: var(--text);
-  text-decoration: underline;
+  --wood: #dba35c;
 }
 
-.zero {
-  position: relative;
+.home:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
 }
 
-/* ✕ ✕ eyes inside the 0 */
-.face {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0.34em;
-  transform: translate(-50%, -62%);
-  color: var(--text-strong);
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(1.4deg);
+  }
+  50% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home {
+    animation: none;
+  }
+}
+
+/* big windows, then short ones */
+@media (min-width: 900px) and (min-height: 860px) {
+  .scene { --u: 10px; }
+}
+@media (max-height: 640px) {
+  .scene { --u: 6.25px; }
+}
+@media (max-width: 899px) {
+  .scene {
+    --u: 7px;
+    bottom: max(24px, 50vh - var(--u) * 41 - 40px); /* tall screens: nearer the middle */
+  }
+}
+@media (max-width: 899px) and (max-height: 680px) {
+  .scene { --u: 5px; }
+}
+/* phones: the field is taller there */
+@media (max-width: 700px) {
+  .scene {
+    --u: 5px;
+    bottom: max(68px, 50vh - var(--u) * 41 - 40px);
+  }
+}
+@media (max-width: 350px), (max-height: 500px) {
+  .scene { --u: 4px; }
+}
+@media (max-height: 400px) {
+  .scene { --u: 3px; }
 }
 
 /* the mustard field from the home page, along the bottom (the butterfly visits it too) */

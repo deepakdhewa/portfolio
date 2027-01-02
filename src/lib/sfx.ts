@@ -233,14 +233,13 @@ export const sfx = {
 
 // ---- recorded clips (public/sounds) ----
 
-export type Clip = "click" | "chest-open" | "chest-close" | "lantern" | "totem";
+export type Clip = "click" | "chest-open" | "chest-close" | "lantern";
 
 const VOLUME: Record<Clip, number> = {
   click: 0.45,
   "chest-open": 0.7,
   "chest-close": 0.6,
   lantern: 0.8,
-  totem: 0.3, // the totem is loud: keep it well down
 };
 const SOUNDS = "/sounds/";
 const clips = new Map<Clip, HTMLAudioElement>();

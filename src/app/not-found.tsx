@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import MustardField from "@/components/MustardField";
-import TotemPop from "@/components/TotemPop";
+import Scarecrow from "@/components/Scarecrow";
 import { profile, routes } from "@/data/content";
 import styles from "./not-found.module.css";
 
@@ -9,27 +9,33 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+/** A pixel 4 in the page's text colour, 3 × 5 blocks. */
+function Four({ className }: { className: string }) {
+  return (
+    <svg className={`${styles.four} ${className}`} viewBox="0 0 3 5" shapeRendering="crispEdges" aria-hidden>
+      <path d="M0 0h1v2h1V0h1v5H2V3H0z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function NotFound() {
   return (
     <main className={styles.page}>
-      <h1 className={styles.code} aria-label="404">
-        <span aria-hidden>4</span>
-        {/* the 0 is a dead face: two ✕ eyes */}
-        <span className={styles.zero} aria-hidden>
-          0
-          <svg className={styles.face} viewBox="0 0 40 20" aria-hidden>
-            <path d="M6 4l8 8M14 4l-8 8M26 4l8 8M34 4l-8 8" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
-          </svg>
-        </span>
-        <span aria-hidden>4</span>
-      </h1>
-      <a className={styles.home} href={routes.home}>
-        <span aria-hidden>←</span> Home
-      </a>
+      <div className={styles.scene}>
+        {/* the scarecrow's head is the 0 */}
+        <h1 aria-label="404">
+          <Four className={styles.first} />
+          <Scarecrow />
+          <Four className={styles.last} />
+        </h1>
+        {/* a wooden sign hanging from its arm */}
+        <a className={styles.home} href={routes.home}>
+          <span aria-hidden>←</span> Home
+        </a>
+      </div>
       <div className={styles.field}>
         <MustardField />
       </div>
-      <TotemPop />
     </main>
   );
 }
