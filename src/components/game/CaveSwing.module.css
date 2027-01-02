@@ -12,7 +12,9 @@
   touch-action: none;
   cursor: pointer;
   outline: none;
-  image-rendering: pixelated;
+  -webkit-touch-callout: none; /* holding is how you play, not a long press */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .close {

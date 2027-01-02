@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { profile } from "@/data/content";
 import { toggleTheme } from "@/lib/theme";
 import { playClip, setSound, soundOn } from "@/lib/sfx";
-import FruitRun from "./game/FruitRun";
+import CaveSwing from "./game/CaveSwing";
 import styles from "./Cover.module.css";
 
 type Mode = "human" | "agent";
@@ -13,7 +13,7 @@ const SLIDE_MS = 5000;
 export default function Cover() {
   const [mode, setMode] = useState<Mode>("human");
   const [slide, setSlide] = useState(0);
-  const [game, setGame] = useState<string | null>(null); // background of the open game
+  const [game, setGame] = useState(false); // is the game open
   const [sound, setSoundState] = useState(true);
   const banners = profile.banners;
 
@@ -40,7 +40,7 @@ export default function Cover() {
     if (mode === "agent") document.getElementById("agent-view")?.scrollIntoView({ block: "start" });
   }, [mode]);
 
-  const play = () => setGame(banners[slide].src);
+  const play = () => setGame(true);
 
   // While the game is open the profile row moves out from under the banner
   useEffect(() => {
@@ -124,10 +124,10 @@ export default function Cover() {
         <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden>
           <path fill="#F2C55C" d="M7.436 3.495c.337.073.668.257.979.397l1.495.701a68 68 0 0 1 8.355 4.823l1.354.945c.544.392 1.131.755 1.205 1.486c.02.195.001.395-.057.583c-.176.567-.686.867-1.141 1.195l-.842.594a68 68 0 0 1-5.43 3.374a65 65 0 0 1-4.508 2.309c-.473.219-1.158.614-1.687.626a1.47 1.47 0 0 1-.766-.196c-.721-.417-.734-1.125-.809-1.864l-.095-1.032a67 67 0 0 1-.047-10.27l.142-1.642c.085-.833.133-1.649 1.05-1.977a1.47 1.47 0 0 1 .802-.052" />
         </svg>
-        Play Fruit Run
+        Play Cave Swing
       </button>
 
-      {game && <FruitRun background={game} onClose={() => setGame(null)} />}
+      {game && <CaveSwing onClose={() => setGame(false)} />}
     </section>
   );
 }

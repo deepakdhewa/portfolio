@@ -82,7 +82,7 @@ export default function Bee() {
         if (mode === "wander") target = nextTarget(pos);
       }
 
-      // while Fruit Run is open, stay out of the banner: no following, fly below it
+      // while the game is open, stay out of the banner: no following, fly below it
       const game = document.documentElement.hasAttribute("data-playing")
         ? document.querySelector("canvas[data-sfx]")?.getBoundingClientRect()
         : null;

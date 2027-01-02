@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { startFruitRun } from "./engine";
-import styles from "./FruitRun.module.css";
+import { startCaveSwing } from "./engine";
+import styles from "./CaveSwing.module.css";
 
-export default function FruitRun({ background, onClose }: { background?: string; onClose: () => void }) {
+export default function CaveSwing({ onClose }: { onClose: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -12,9 +12,9 @@ export default function FruitRun({ background, onClose }: { background?: string;
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.focus();
-    return startFruitRun(canvas, { background, onExit: () => closeRef.current() });
-  }, [background]);
+    canvas.focus({ preventScroll: true });
+    return startCaveSwing(canvas, { onExit: () => closeRef.current() });
+  }, []);
 
   return (
     <div className={styles.game}>
@@ -23,7 +23,7 @@ export default function FruitRun({ background, onClose }: { background?: string;
         ref={canvasRef}
         className={styles.canvas}
         tabIndex={0}
-        aria-label="Fruit Run game. Press space or tap to jump. Escape closes it."
+        aria-label="Cave Swing game. Hold space or press and hold to swing on the rope, let go to fly. Escape closes it."
       />
       <button className={styles.close} onClick={onClose} aria-label="Close game">
         ✕

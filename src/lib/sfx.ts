@@ -183,18 +183,40 @@ export function startCampfire(): (() => void) | null {
 }
 
 export const sfx = {
-  jump() {
+  /** The hook bites into the rock: a quick zip and a tick. */
+  hook() {
     const c = ac();
     if (!c) return;
-    tone(c, { type: "square", from: 260, to: 620, dur: 0.13, vol: 0.05 });
+    tone(c, { type: "triangle", from: 380, to: 1150, dur: 0.07, vol: 0.07 });
+    burst(c, { at: 0.06, dur: 0.04, vol: 0.2, type: "bandpass", freq: 3200, q: 3 });
   },
-  /** Crunchy bite + a little "ding" for the points. */
-  eat(points = 10) {
+  /** Letting go of the rope. */
+  whoosh() {
     const c = ac();
     if (!c) return;
-    [0, 0.07, 0.14].forEach((at) => burst(c, { at, dur: 0.05, vol: 0.22, type: "bandpass", freq: 1400 + Math.random() * 600, q: 2 }));
-    const high = points >= 25 ? 1320 : points >= 15 ? 1100 : 880;
-    tone(c, { type: "square", from: high, to: high * 1.5, at: 0.05, dur: 0.12, vol: 0.035 });
+    burst(c, { dur: 0.22, vol: 0.1, type: "bandpass", freq: 900, q: 0.8 });
+  },
+  /** A glassy chime that climbs while you keep collecting. */
+  crystal(streak = 0, rare = false) {
+    const c = ac();
+    if (!c) return;
+    const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
+    const f = 784 * 2 ** (scale[Math.min(streak, 9)] / 12);
+    tone(c, { type: "sine", from: f, to: f, dur: 0.28, vol: 0.09 });
+    tone(c, { type: "sine", from: f * 2.01, to: f * 2.01, at: 0.02, dur: 0.18, vol: 0.035 });
+    if (rare) [1.26, 1.5, 2].forEach((k, i) => tone(c, { type: "sine", from: f * k, to: f * k, at: 0.08 + i * 0.07, dur: 0.35, vol: 0.07 }));
+  },
+  bat() {
+    const c = ac();
+    if (!c) return;
+    [0, 0.07].forEach((at) => tone(c, { type: "square", from: 2100, to: 1300, at, dur: 0.06, vol: 0.03 }));
+  },
+  /** The lantern goes out. */
+  fizzle() {
+    const c = ac();
+    if (!c) return;
+    burst(c, { dur: 0.6, vol: 0.16, type: "highpass", freq: 2500 });
+    tone(c, { type: "triangle", from: 330, to: 90, dur: 0.7, vol: 0.06 });
   },
   hurt() {
     const c = ac();
