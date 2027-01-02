@@ -14,21 +14,19 @@ const TRIGGER = 45; // pull past this and let go to switch the lights
 const LINK = [".k.", "k.k", "k.k", ".k.", ".K.", ".K."];
 const LINK_COLORS: Record<string, string> = { k: "#5a6272", K: "#8a93a3" };
 
-const tex = (name: string) => `url(/images/lantern/${name}.png)`;
-type Face = "front" | "back" | "left" | "right" | "top" | "bottom";
-
-/** A textured cuboid; the box's class sets its size (--w, --h) and position. */
-function Box({ className, faces }: { className: string; faces: Partial<Record<Face, string>> }) {
+/** One iron block of the lantern; its class sets the size (--w, --h) and height (--y).
+    The lantern never turns, so only the three sides you can see are drawn. */
+function Box({ className }: { className: string }) {
   return (
     <span className={`${styles.box} ${className}`}>
-      {(Object.keys(faces) as Face[]).map((f) => (
-        <span key={f} className={`${styles.face} ${styles[f]}`} style={{ backgroundImage: tex(faces[f]!) }} />
-      ))}
+      <span className={`${styles.face} ${styles.front}`} />
+      <span className={`${styles.face} ${styles.right}`} />
+      <span className={`${styles.face} ${styles.top}`} />
     </span>
   );
 }
 
-/** Hanging Minecraft lantern: pull it down and let go (or click it) to switch the lights. */
+/** Hanging black iron lantern: pull it down and let go (or click it) to switch the lights. */
 export default function Lantern({ className = "" }: { className?: string }) {
   const [pull, setPull] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -89,7 +87,8 @@ export default function Lantern({ className = "" }: { className?: string }) {
           aria-hidden
         >
           <defs>
-            <pattern id="lantern-link" width="3" height="6" patternUnits="userSpaceOnUse">
+            {/* counted from the bottom, so it always ends in a whole link at the lantern */}
+            <pattern id="lantern-link" y={(chainPx / U) % 6} width="3" height="6" patternUnits="userSpaceOnUse">
               {LINK.flatMap((row, y) =>
                 [...row].map((c, x) =>
                   LINK_COLORS[c] ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={LINK_COLORS[c]} /> : null,
@@ -102,8 +101,12 @@ export default function Lantern({ className = "" }: { className?: string }) {
         <span className={styles.model} aria-hidden>
           <span className={styles.glow} />
           <span className={styles.scene}>
-            <Box className={styles.cap} faces={{ front: "cap-side", back: "cap-side", left: "cap-side", right: "cap-side", top: "cap-top" }} />
-            <Box className={styles.body} faces={{ front: "side", back: "side", left: "side", right: "side", top: "top", bottom: "top" }} />
+            <Box className={styles.base} />
+            <Box className={styles.windows} />
+            <Box className={styles.eaves} />
+            <Box className={styles.roof} />
+            <Box className={styles.roofTop} />
+            <Box className={styles.cap} />
           </span>
         </span>
       </span>

@@ -1,6 +1,6 @@
 .lantern {
   display: block;
-  width: 72px;
+  width: 88px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -26,7 +26,8 @@
 .chain {
   display: block;
   position: relative;
-  margin-bottom: -8px; /* runs into the lantern's cap */
+  z-index: 1;
+  margin-bottom: -6px; /* ends in the middle of the lantern's cap */
   transition: height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); /* springs back */
 }
 
@@ -34,14 +35,14 @@
   transition: none;
 }
 
-/* ---- the lantern: Minecraft model, one texture pixel = 8 CSS px ----
-   body 6 × 7 × 6 pixels, cap 4 × 2 × 4 on top. Seen from slightly above, turned 45°. */
+/* ---- the lantern: iron blocks with a barred window on each side, one unit = 8 CSS px ----
+   Everything is placed from the middle of the lantern. Seen from slightly above, turned 45°. */
 .model {
   --px: 8px;
   position: relative;
   display: block;
-  width: 72px;
-  height: 90px;
+  width: 88px;
+  height: 92px;
   filter: drop-shadow(0 0 12px rgba(255, 176, 66, 0.5)) drop-shadow(0 0 30px rgba(255, 150, 40, 0.22));
   animation: flicker 3.2s ease-in-out infinite;
 }
@@ -61,7 +62,7 @@
 .scene {
   position: absolute;
   left: 50%;
-  top: 49px; /* centre of the body */
+  top: 49px;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
@@ -69,53 +70,49 @@
 }
 
 .box {
+  --h: calc(var(--px) * 0.75);
   position: absolute;
   transform-style: preserve-3d;
+  transform: translateY(calc(var(--px) * var(--y)));
 }
 
-.body {
-  --w: calc(var(--px) * 6);
-  --h: calc(var(--px) * 7);
-}
-
-.cap {
-  --w: calc(var(--px) * 4);
-  --h: calc(var(--px) * 2);
-  transform: translateY(calc(var(--px) * -4.5)); /* sits on the body */
-}
+.base { --w: calc(var(--px) * 7); --y: 3.7; }
+.windows { --w: calc(var(--px) * 5.5); --h: calc(var(--px) * 6.5); --y: 0.2; }
+.eaves { --w: calc(var(--px) * 7.5); --y: -3.3; }
+.roof { --w: calc(var(--px) * 6); --y: -4; }
+.roofTop { --w: calc(var(--px) * 4.5); --y: -4.7; }
+.cap { --w: calc(var(--px) * 3); --y: -5.4; }
 
 .face {
   position: absolute;
-  background-size: 100% 100%;
-  image-rendering: pixelated;
   backface-visibility: hidden;
 }
 
+/* an iron edge: lit along the top, dark underneath */
 .front,
-.back,
-.left,
 .right {
   width: var(--w);
   height: var(--h);
   margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  background: linear-gradient(#565c70 50%, #23262f 50%);
 }
-.front { transform: translateZ(calc(var(--w) / 2)); }
-.back { transform: rotateY(180deg) translateZ(calc(var(--w) / 2)); }
-.right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
-.left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+/* set in by a hair, so no light shows through the corners */
+.front { transform: translateZ(calc(var(--w) / 2 - 0.4px)); }
+.right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 0.4px)); }
 
-.top,
-.bottom {
+.windows .front,
+.windows .right {
+  background: url(/images/lantern/window.png) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+.top {
   width: var(--w);
   height: var(--w);
   margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
-}
-.top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
-.bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
-
-/* both visible sides lit the same, so it hangs symmetrical */
-.top {
-  filter: brightness(1.12);
+  background: #383d4b;
+  box-shadow: inset 0 0 0 calc(var(--px) / 2) #272b35;
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
 }
 
 :global(:root[data-theme="light"]) .model {
