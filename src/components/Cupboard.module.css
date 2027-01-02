@@ -1,0 +1,169 @@
+/* Body 38 × 49 × 18 pixels (wide × tall × deep), opening 34 × 42. One pixel = 3.5 CSS px. */
+.cupboard {
+  --p: 3.5px;
+  --w: calc(var(--p) * 38);
+  --h: calc(var(--p) * 49);
+  --d: calc(var(--p) * 18);
+  --ow: calc(var(--p) * 34); /* the opening */
+  --oh: calc(var(--p) * 42);
+  --drop: calc(var(--p) * 0.5); /* the opening sits half a pixel below the middle */
+  position: relative;
+  display: block;
+  width: 200px;
+  height: 230px;
+}
+
+/* seen from the front right, slightly from above */
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-16deg) rotateY(-30deg);
+}
+
+.scene > span,
+.door > span {
+  position: absolute;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* ---- outside ---- */
+.frame {
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  background-image: url("/images/cupboard/frame.png");
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+.side {
+  width: var(--d);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2);
+  background-image: url("/images/cupboard/side.png");
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+
+.top {
+  width: var(--w);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2);
+  background-image: url("/images/cupboard/top.png");
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+
+.leg {
+  width: calc(var(--p) * 4);
+  height: calc(var(--p) * 3);
+  margin-top: calc(var(--h) / 2);
+  background: #2f4349;
+}
+
+.legLeft { transform: translate3d(calc(var(--w) / -2 + var(--p)), 0, calc(var(--d) / 2 - 1px)); }
+.legRight { transform: translate3d(calc(var(--w) / 2 - var(--p) * 5), 0, calc(var(--d) / 2 - 1px)); }
+.legBack {
+  margin-left: calc(var(--p) * -2);
+  background: #26363b;
+  transform: rotateY(90deg) translate3d(calc(var(--d) / 2 - var(--p) * 3), 0, calc(var(--w) / 2 - 1px));
+}
+
+/* ---- inside ---- */
+.back {
+  width: var(--ow);
+  height: var(--oh);
+  margin: calc(var(--oh) / -2 + var(--drop)) 0 0 calc(var(--ow) / -2);
+  background: radial-gradient(closest-side, #4a3d24, #1b2226 95%);
+  transform: translateZ(calc(var(--d) / -2 + var(--p)));
+}
+
+.wall {
+  width: calc(var(--d) - var(--p) + 1px); /* 1px over: no seam in the corner */
+  height: var(--oh);
+  margin: calc(var(--oh) / -2 + var(--drop)) 0 0 calc(var(--d) / -2);
+  background: linear-gradient(to right, #1d282c, #33474d);
+  transform: rotateY(90deg) translateZ(calc(var(--ow) / -2));
+}
+
+.shelf {
+  width: var(--ow);
+  height: calc(var(--d) - var(--p) * 2);
+  margin: calc(var(--d) / -2 + var(--p)) 0 0 calc(var(--ow) / -2);
+  background: linear-gradient(#2c3d42, #6f9097 94%, #9dbdc3 94%);
+}
+
+/* shelves are 12, 26 and 41 pixels below the top of the opening */
+.upper { transform: translateY(calc(var(--oh) / -2 + var(--drop) + var(--p) * 12)) rotateX(90deg); }
+.middle { transform: translateY(calc(var(--oh) / -2 + var(--drop) + var(--p) * 26)) rotateX(90deg); }
+.floor { transform: translateY(calc(var(--oh) / -2 + var(--drop) + var(--p) * 41)) rotateX(90deg); }
+
+.things {
+  width: var(--ow);
+  height: var(--oh);
+  margin: calc(var(--oh) / -2 + var(--drop)) 0 0 calc(var(--ow) / -2);
+  background-image: url("/images/cupboard/things.png");
+}
+
+/* ---- doors ---- */
+.scene > .door {
+  width: calc(var(--ow) / 2);
+  height: var(--oh);
+  margin-top: calc(var(--oh) / -2 + var(--drop));
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.3, 1.25, 0.55, 1);
+}
+
+.scene > .left {
+  transform-origin: 0 50%;
+  margin-left: calc(var(--ow) / -2);
+  transform: translateZ(calc(var(--d) / 2 + 0.5px)) rotateY(0deg);
+}
+
+.scene > .right {
+  transform-origin: 100% 50%;
+  transform: translateZ(calc(var(--d) / 2 + 0.5px)) rotateY(0deg);
+}
+
+.door > span {
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.left .outside { background-image: url("/images/cupboard/door-left.png"); }
+.right .outside { background-image: url("/images/cupboard/door-right.png"); }
+.inside {
+  background-image: url("/images/cupboard/door-inside.png");
+  transform: rotateY(180deg);
+}
+
+/* pointing at a cupboard opens it a crack */
+button:hover .scene > .left {
+  transform: translateZ(calc(var(--d) / 2 + 0.5px)) rotateY(-16deg);
+}
+
+button:hover .scene > .right {
+  transform: translateZ(calc(var(--d) / 2 + 0.5px)) rotateY(16deg);
+}
+
+button .open .scene > .left {
+  transform: translateZ(calc(var(--d) / 2 + 0.5px)) rotateY(-118deg);
+}
+
+button .open .scene > .right {
+  transform: translateZ(calc(var(--d) / 2 + 0.5px)) rotateY(152deg);
+}
+
+/* soft shadow on the ground (outside the 3D scene so it stays flat) */
+.shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 180px;
+  height: 40px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+}

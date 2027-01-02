@@ -3,22 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import type { Repo } from "@/data/content";
 import { playClip } from "@/lib/sfx";
-import Chest from "./Chest";
-import styles from "./ProjectChests.module.css";
+import Cupboard from "./Cupboard";
+import styles from "./ProjectCupboards.module.css";
 
 /**
- * Projects page: a grid of chests. Opening one plays the chest sound and shows the
- * project in a frosted-glass window over the blurred page. Closing it closes the chest.
+ * Projects page: a grid of steel cupboards. Opening one swings its doors open and shows the
+ * project in a frosted-glass window over the blurred page. Closing it shuts the doors.
  */
-export default function ProjectChests({ items }: { items: Repo[] }) {
+export default function ProjectCupboards({ items }: { items: Repo[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
-  const lastChest = useRef<HTMLButtonElement | null>(null);
+  const lastCupboard = useRef<HTMLButtonElement | null>(null);
   const item = open !== null ? items[open] : null;
 
-  const openChest = (i: number, el: HTMLButtonElement) => {
+  const openCupboard = (i: number, el: HTMLButtonElement) => {
     if (open !== null) return;
-    lastChest.current = el;
+    lastCupboard.current = el;
     void playClip("chest-open");
     setOpen(i);
   };
@@ -27,7 +27,7 @@ export default function ProjectChests({ items }: { items: Repo[] }) {
     if (open === null) return;
     void playClip("chest-close");
     setOpen(null);
-    lastChest.current?.focus();
+    lastCupboard.current?.focus();
   };
 
   // while the window is up: Esc closes it, the page behind doesn't scroll
@@ -52,12 +52,12 @@ export default function ProjectChests({ items }: { items: Repo[] }) {
           <button
             key={p.name}
             className={`${styles.slot} ${open === i ? styles.active : ""}`}
-            data-sfx // the chest makes its own sound
-            onClick={(e) => openChest(i, e.currentTarget)}
+            data-sfx // the cupboard makes its own sound
+            onClick={(e) => openCupboard(i, e.currentTarget)}
             aria-haspopup="dialog"
-            aria-label={`Open the ${p.name} chest`}
+            aria-label={`Open the ${p.name} cupboard`}
           >
-            <Chest open={open === i} />
+            <Cupboard open={open === i} />
             <span className={styles.name}>{p.name}</span>
           </button>
         ))}
@@ -71,12 +71,12 @@ export default function ProjectChests({ items }: { items: Repo[] }) {
               className={styles.window}
               role="dialog"
               aria-modal="true"
-              aria-labelledby="chest-title"
+              aria-labelledby="project-title"
               onClick={(e) => e.stopPropagation()}
             >
               <header className={styles.bar}>
                 <div className={styles.titleRow}>
-                  <h2 id="chest-title">{item.name}</h2>
+                  <h2 id="project-title">{item.name}</h2>
                   {item.status && (
                     <span className="status-pill">{item.status}</span>
                   )}

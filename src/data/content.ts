@@ -27,7 +27,7 @@ export const analytics = {
   goatcounter: "", // TODO: "https://YOUR-CODE.goatcounter.com/count"
 };
 
-// The music disc: a YouTube video id (the part after v= in a link). YouTube plays the whole song without a login.
+// The cassette: a YouTube video id (the part after v= in a link). YouTube plays the whole song without a login.
 export const music = {
   youtubeId: "NWteiffQNlw",
   title: "I Met Her Again",
@@ -129,7 +129,7 @@ export const projects = {
   pair: [] as Project[],
 };
 
-// Projects page: one chest each, in this order
+// Projects page: one cupboard each, in this order
 export type Repo = {
   name: string;
   description: string;
@@ -138,7 +138,7 @@ export type Repo = {
   site?: string;
   language?: string;
   image?: string;
-  /** What the chest window shows */
+  /** What the project window shows */
   overview?: { tagline: string; about: string[]; highlights: string[]; stack: string[] };
 };
 const repos: Repo[] = [

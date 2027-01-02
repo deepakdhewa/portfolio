@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import TabBar from "@/components/TabBar";
-import ProjectChests from "@/components/ProjectChests";
+import ProjectCupboards from "@/components/ProjectCupboards";
 import { allProjects, profile, routes } from "@/data/content";
 import styles from "./projects.module.css";
 
@@ -36,7 +36,7 @@ export default function Projects() {
             </svg>
             Top Projects
           </h2>
-          <ProjectChests items={allProjects} />
+          <ProjectCupboards items={allProjects} />
         </section>
       </main>
       <Footer />
