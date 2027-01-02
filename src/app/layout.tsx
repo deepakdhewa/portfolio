@@ -3,7 +3,7 @@ import Script from "next/script";
 import localFont from "next/font/local";
 import { themeInitScript } from "@/lib/theme";
 import ClickSound from "@/components/ClickSound";
-import Bee from "@/components/Bee";
+import Butterfly from "@/components/Butterfly";
 import { allProjects, analytics, contact, github, profile, skills, socials, work } from "@/data/content";
 import "./globals.css";
 
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             strategy="afterInteractive"
           />
         )}
-        <Bee />
+        <Butterfly />
       </body>
     </html>
   );

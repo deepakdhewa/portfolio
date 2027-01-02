@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./Bee.module.css";
-
-const tex = (name: string) => ({ backgroundImage: `url(/images/bee/${name}.png)` });
+import styles from "./Butterfly.module.css";
 
 /**
- * A little Minecraft bee that lives on the page itself (it scrolls with the content,
+ * An orange monarch butterfly that lives on the page itself (it scrolls with the content,
  * like everything else). It wanders around, now and then follows the pointer for a
- * few seconds, and visits the flowers in the garden at the bottom to drink nectar.
+ * few seconds, and lands on the mustard flowers at the bottom to drink nectar.
  * It never blocks clicks and stays away for visitors who prefer reduced motion.
  */
-export default function Bee() {
+export default function Butterfly() {
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(false);
@@ -24,29 +22,29 @@ export default function Bee() {
   useEffect(() => {
     if (!on) return;
     const el = root.current!;
-    const bee = body.current!;
+    const butterfly = body.current!;
     const M = 40; // keep this far from the page edges
     const pageW = () => document.documentElement.clientWidth;
     const pageH = () => document.documentElement.scrollHeight;
     const clampX = (x: number) => Math.max(M, Math.min(pageW() - M, x));
     const clampY = (y: number) => Math.max(M, Math.min(pageH() - M, y));
 
-    // flower heads in the garden, in page coordinates
+    // flower heads in the mustard field, in page coordinates
     const flowers = () => {
-      const g = document.querySelector<HTMLCanvasElement>("[data-garden]");
+      const g = document.querySelector<HTMLCanvasElement>("[data-field]");
       if (!g?.dataset.flowers) return [];
       const r = g.getBoundingClientRect();
       return (JSON.parse(g.dataset.flowers) as [number, number][]).map(([fx, fy]) => ({
         x: r.left + scrollX + fx * r.width,
-        y: r.top + scrollY + fy * r.height - 10,
+        y: r.top + scrollY + fy * r.height - 12,
       }));
     };
 
-    // somewhere new nearby; often a flower if the garden is close enough
+    // somewhere new nearby; often a flower if the field is close enough
     const nextTarget = (from: { x: number; y: number }) => {
       const fl = flowers();
       const near = fl.filter((f) => Math.abs(f.y - from.y) < 900);
-      // a nearby flower often; now and then the long trip down to the garden
+      // a nearby flower often; now and then the long trip down to the field
       const pool = near.length && Math.random() < 0.45 ? near : Math.random() < 0.15 ? fl : [];
       if (pool.length) return { ...pool[Math.floor(Math.random() * pool.length)], flower: true };
       return {
@@ -63,7 +61,9 @@ export default function Bee() {
     let mode: "wander" | "follow" = "wander";
     let modeUntil = performance.now() + 12000 + Math.random() * 10000;
     let restUntil = 0;
-    let yaw = -60;
+    let lean = 0;
+    let flap = 0; // where the wings are in their beat
+    let beat = 15; // how fast they beat
     let last = performance.now();
     let raf = 0;
 
@@ -74,7 +74,7 @@ export default function Bee() {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
-      // now and then follow the pointer for a few seconds (only if it's on screen near the bee)
+      // now and then follow the pointer for a few seconds (only if it's on screen near the butterfly)
       const p = pointer && now - pointer.at < 8000 ? { x: pointer.x + scrollX, y: pointer.y + scrollY } : null;
       if (now > modeUntil) {
         mode = mode === "wander" && p && Math.hypot(p.x - pos.x, p.y - pos.y) < 900 ? "follow" : "wander";
@@ -121,13 +121,16 @@ export default function Bee() {
       pos.y = clampY(pos.y + vel.y * dt);
       if (game && pos.y < game.bottom + scrollY + 40) pos.y += (game.bottom + scrollY + 40 - pos.y) * Math.min(1, dt * 4);
 
-      // face where it's flying (three-quarter view) and bob; on a flower, a small busy wiggle
-      if (Math.abs(vel.x) > 6) yaw += ((vel.x > 0 ? 60 : -60) - yaw) * Math.min(1, dt * 5);
+      // lean into the turn and flutter; on a flower it sits still and opens its wings slowly
       const onFlower = resting && target.flower;
-      const bob = onFlower ? Math.sin(now / 90) * 1.2 : Math.sin(now / 260) * 3;
-      const pitch = onFlower ? 14 : Math.max(-20, Math.min(20, -vel.y * 0.15));
+      lean += (Math.max(-50, Math.min(50, vel.x * 0.55)) - lean) * Math.min(1, dt * 4);
+      beat += ((onFlower ? 2.2 : 15) - beat) * Math.min(1, dt * 3);
+      flap += beat * dt;
+      const fold = 14 + (Math.sin(flap) * 0.5 + 0.5) * 62; // degrees up from flat
+      const bob = onFlower ? 0 : Math.sin(now / 210) * 5 + Math.sin(now / 97) * 1.5;
       el.style.transform = `translate(${pos.x}px, ${pos.y + bob}px)`;
-      bee.style.transform = `rotateX(${-18 + pitch * 0.5}deg) rotateY(${yaw}deg)`;
+      butterfly.style.transform = `rotateX(24deg) rotateZ(${lean}deg)`;
+      butterfly.style.setProperty("--fold", `${-fold}deg`);
 
       raf = requestAnimationFrame(tick);
     };
@@ -150,18 +153,14 @@ export default function Bee() {
 
   if (!on) return null;
   return (
-    <div ref={root} className={styles.bee} data-bee aria-hidden>
-      <div className={styles.shadowless}>
+    <div ref={root} className={styles.butterfly} data-butterfly aria-hidden>
+      <div className={styles.air}>
         <div ref={body} className={styles.model}>
-          <span className={`${styles.face} ${styles.front}`} style={tex("front")} />
-          <span className={`${styles.face} ${styles.back}`} style={tex("back")} />
-          <span className={`${styles.face} ${styles.right}`} style={tex("right")} />
-          <span className={`${styles.face} ${styles.left}`} style={tex("left")} />
-          <span className={`${styles.face} ${styles.top}`} style={tex("top")} />
-          <span className={`${styles.face} ${styles.bottom}`} style={tex("bottom")} />
-          <span className={`${styles.face} ${styles.antennae}`} style={tex("antennae")} />
-          <span className={`${styles.face} ${styles.wing} ${styles.wingR}`} style={tex("wing")} />
-          <span className={`${styles.face} ${styles.wing} ${styles.wingL}`} style={tex("wing")} />
+          <span className={styles.wing} />
+          <span className={styles.mirror}>
+            <span className={styles.wing} />
+          </span>
+          <span className={styles.body} />
         </div>
       </div>
     </div>
